@@ -1,4 +1,4 @@
 -r requirements.txt
 pytest>=8.0
 playwright>=1.44
-pdfminer.six>=20231228
+pdfminer.six>=20260107
