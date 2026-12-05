@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# the library (uploaded documents and their index) lives here
+Storage/
+Tests/_output/
+
+# web interface
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.node/
+Frontend/.npm-cache/
+Frontend/*.tsbuildinfo
