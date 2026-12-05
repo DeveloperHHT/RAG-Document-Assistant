@@ -1,0 +1,183 @@
+/* Print style (A4) for the guide and the report. Colours come from the interface light theme. */
+:root {
+  --text: #1b1838;
+  --muted: #5d5a7a;
+  --border: #e1ddf3;
+  --surface: #ffffff;
+  --surface-2: #f1effb;
+  --accent: #5b47e0;
+  --accent-strong: #4535c4;
+  --accent-soft: #ece9fc;
+  --indigo: #c044b8;
+  --indigo-soft: #f8e4f6;
+  --warn: #b54708;
+  --warn-soft: #fdeed6;
+}
+
+@page { size: A4; margin: 18mm 16mm 22mm 16mm; }
+@page :first { margin: 0; }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  font-size: 10pt;
+  line-height: 1.55;
+}
+
+/* ---------- Kapak ---------- */
+.cover {
+  height: 296.5mm;
+  padding: 26mm 22mm 20mm;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(255, 255, 255, 0.22), transparent 38%),
+    radial-gradient(circle at 10% 95%, rgba(255, 255, 255, 0.14), transparent 40%),
+    linear-gradient(145deg, #5b47e0 0%, #8446d0 48%, #c044b8 100%);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  position: relative;
+  overflow: hidden;
+}
+.cover__logo { width: 22mm; height: 22mm; filter: drop-shadow(0 4mm 6mm rgba(0, 0, 0, 0.25)); }
+.cover__brand { margin-top: 5mm; font-size: 15pt; font-weight: 700; letter-spacing: 0.04em; opacity: 0.92; }
+.cover__title { margin: 62mm 0 0; font-size: 38pt; line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; }
+.cover__subtitle { margin: 6mm 0 0; font-size: 15pt; font-weight: 500; opacity: 0.92; }
+.cover__lead { margin: 14mm 0 0; max-width: 130mm; font-size: 11.5pt; line-height: 1.6; opacity: 0.9; }
+.cover__note { margin-top: 9mm; max-width: 130mm; font-size: 9pt; }
+.cover .callout { margin: 0; padding: 2.5mm 4mm; background: rgba(255, 255, 255, 0.14); border-left-color: rgba(255, 255, 255, 0.8); color: #fff; }
+.cover .callout code { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.3); color: #fff; }
+.cover .doc-link, .cover a { color: #fff; text-decoration: underline; }
+.cover__meta {
+  margin-top: auto;
+  display: flex;
+  gap: 8mm;
+  font-size: 10pt;
+}
+.cover__meta div { padding: 3mm 5mm; border-radius: 3mm; background: rgba(255, 255, 255, 0.14); border: 0.3mm solid rgba(255, 255, 255, 0.28); }
+.cover__meta b { display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; opacity: 0.75; }
+.cover__shapes { position: absolute; right: -30mm; bottom: 38mm; width: 120mm; height: 120mm; border-radius: 50%; border: 0.4mm solid rgba(255, 255, 255, 0.25); }
+.cover__shapes::after { content: ''; position: absolute; inset: 14mm; border-radius: 50%; border: 0.4mm solid rgba(255, 255, 255, 0.18); }
+
+/* ---------- Contents ---------- */
+.toc { break-after: page; }
+.toc h1 { margin: 0 0 6mm; font-size: 22pt; color: var(--accent-strong); letter-spacing: -0.01em; }
+.toc h1::after { content: ''; display: block; width: 18mm; height: 1.2mm; margin-top: 3mm; border-radius: 1mm; background: linear-gradient(90deg, var(--accent), var(--indigo)); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; align-items: baseline; gap: 2.5mm; color: inherit; text-decoration: none; }
+.toc li.chapter { margin-top: 2.2mm; font-weight: 700; font-size: 10.5pt; }
+.toc li.chapter > a .toc-num { color: var(--accent); min-width: 7mm; }
+.toc li.sub { margin-left: 9.5mm; font-weight: 400; font-size: 9pt; color: var(--muted); line-height: 1.5; }
+.toc li.sub .toc-num { min-width: 8mm; }
+.toc .toc-fill { flex: 1; border-bottom: 0.3mm dotted #c3bde6; transform: translateY(-1mm); }
+.toc .toc-page { min-width: 6mm; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- Başlıklar ---------- */
+h2 {
+  break-before: page;
+  margin: 0 0 6mm;
+  padding-bottom: 3.5mm;
+  font-size: 21pt;
+  line-height: 1.2;
+  color: var(--accent-strong);
+  letter-spacing: -0.01em;
+  border-bottom: 0.5mm solid transparent;
+  border-image: linear-gradient(90deg, var(--accent), var(--indigo) 60%, transparent) 1;
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  break-after: avoid;
+}
+h2 .num {
+  flex: none;
+  min-width: 11mm;
+  height: 11mm;
+  padding: 0 2mm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3mm;
+  color: #fff;
+  font-size: 14pt;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), #8446d0 55%, var(--indigo));
+}
+h3 { margin: 8mm 0 3mm; font-size: 13.5pt; line-height: 1.3; color: var(--text); break-after: avoid; }
+h3 .num { color: var(--accent); margin-right: 2.5mm; font-weight: 700; }
+p { margin: 0 0 3.2mm; orphans: 3; widows: 3; }
+a { color: var(--accent-strong); text-decoration: underline; text-decoration-color: rgba(15, 118, 110, 0.4); }
+.doc-link { color: var(--accent-strong); font-weight: 600; }
+strong { font-weight: 650; }
+code {
+  padding: 0.3mm 1.4mm;
+  border-radius: 1.2mm;
+  background: var(--surface-2);
+  border: 0.25mm solid var(--border);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 8.6pt;
+  word-break: break-word;
+}
+
+/* ---------- Listeler ---------- */
+ul { margin: 0 0 4mm; padding-left: 5.5mm; }
+ul li { margin-bottom: 1.6mm; padding-left: 1mm; }
+ul li::marker { color: var(--accent); }
+ol.steps { list-style: none; margin: 0 0 5mm; padding: 0; counter-reset: step; }
+ol.steps li {
+  counter-increment: step;
+  position: relative;
+  margin: 0 0 2.4mm;
+  padding: 2.6mm 4mm 2.6mm 14mm;
+  min-height: 11mm;
+  border: 0.3mm solid var(--border);
+  border-radius: 3mm;
+  background: var(--surface);
+  break-inside: avoid;
+}
+ol.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 3.5mm;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7mm;
+  height: 7mm;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 9.5pt;
+  background: linear-gradient(135deg, var(--accent), var(--indigo));
+}
+
+/* ---------- Çağrı kutuları ---------- */
+.callout { margin: 0 0 5mm; padding: 3mm 4.5mm; border-radius: 0 3mm 3mm 0; border-left: 1.2mm solid var(--accent); background: var(--accent-soft); break-inside: avoid; }
+.callout p { margin: 0; }
+.callout--warn { border-left-color: var(--warn); background: var(--warn-soft); }
+
+/* ---------- Tablolar ---------- */
+table { width: 100%; margin: 0 0 5mm; border-collapse: separate; border-spacing: 0; font-size: 9pt; border: 0.3mm solid var(--border); border-radius: 3mm; overflow: hidden; }
+th { text-align: left; padding: 2.2mm 3mm; color: #fff; font-weight: 650; background: linear-gradient(90deg, var(--accent), #8446d0); }
+td { padding: 2.2mm 3mm; vertical-align: top; border-top: 0.25mm solid var(--border); }
+tbody tr:nth-child(even) td { background: var(--surface-2); }
+tr { break-inside: avoid; }
+
+/* ---------- Görseller ---------- */
+.figures { counter-reset: none; margin: 0 0 6mm; }
+figure { margin: 0; break-inside: avoid; counter-increment: figure; }
+figure img { display: block; width: 100%; height: auto; border: 0.3mm solid var(--border); border-radius: 2.5mm; background: #fff; }
+figcaption { margin-top: 2.2mm; text-align: center; color: var(--muted); font-size: 8.5pt; font-style: italic; }
+figcaption::before { content: 'Figure ' counter(figure) '. '; font-style: normal; font-weight: 650; color: var(--accent-strong); }
+.figures--single { text-align: center; }
+.figures--single figure { display: inline-block; max-width: 100%; }
+.figures--single img { max-height: 158mm; width: auto; max-width: 100%; margin: 0 auto; }
+.figures--gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; align-items: start; }
+.figures--gallery figcaption { font-size: 7.5pt; }
+.figures--gallery figcaption::before { content: counter(figure) '. '; }
+hr { border: 0; border-top: 0.3mm solid var(--border); margin: 6mm 0; }
+body { counter-reset: figure; }

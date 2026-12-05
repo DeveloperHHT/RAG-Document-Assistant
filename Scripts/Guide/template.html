@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>$title</title>
+<style>
+$style
+</style>
+</head>
+<body>
+<section class="cover">
+  <svg class="cover__logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#fff"/><path d="M16 20a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H30l-9 8v-8h-1a6 6 0 0 1-4-6z" fill="none" stroke="#5b47e0" stroke-width="4" stroke-linejoin="round"/><circle cx="25" cy="27" r="2.6" fill="#c044b8"/><circle cx="32" cy="27" r="2.6" fill="#c044b8"/><circle cx="39" cy="27" r="2.6" fill="#c044b8"/></svg>
+  <div class="cover__brand">RAG DOCUMENT ASSISTANT</div>
+  <h1 class="cover__title">$title</h1>
+  <p class="cover__subtitle">$subtitle</p>
+  <p class="cover__lead">$lead</p>
+  <div class="cover__note">
+$intro
+  </div>
+  <div class="cover__shapes"></div>
+  <div class="cover__meta">
+    <div><b>Version</b>$version</div>
+    <div><b>Updated</b>$date</div>
+    <div><b>Chapters</b>$chapter_count</div>
+  </div>
+</section>
+<section class="toc">
+  <h1>Contents</h1>
+  <ol>
+$toc
+  </ol>
+</section>
+$chapters
+</body>
+</html>
