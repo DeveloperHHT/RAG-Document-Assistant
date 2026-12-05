@@ -1,2 +1,2 @@
 """Project version. The pre-commit hook raises it with every commit (see Scripts/bump_version.py)."""
-__version__ = "0.0.6"
+__version__ = "0.0.7"
