@@ -1,5 +1,7 @@
 # RAG Document Assistant
 
+[![CI](https://github.com/DeveloperHHT/RAG-Document-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/DeveloperHHT/RAG-Document-Assistant/actions/workflows/ci.yml)
+
 Ask questions about your own PDF, Markdown and text files and get an answer **with the passages it came from**. When the documents do not contain the answer, the assistant says so instead of guessing.
 
 It works with **no account and no API key**: the default mode searches and answers entirely on your computer. If you want fluent written answers, you can plug in Claude, OpenAI or Gemini with your own key. A built-in set of 36 test questions measures how good the answers are, so a change that makes them worse is caught.
